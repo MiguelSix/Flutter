@@ -1,0 +1,84 @@
+Claro, aquí tienes un análisis completo de las tablas y campos que tu app utiliza en Supabase, basado en tu código. Esto te servirá para crear la base de datos desde cero en Supabase.
+
+Tablas principales y campos
+1. usuarios
+id (uuid, PK)
+email (text)
+telefono (text)
+nombre (text)
+foto_url (text)
+otros campos de perfil
+2. empresas
+id (uuid, PK)
+nombre (text)
+tamano (text)
+empleados_total (int)
+empleados_asociados (json/text) // lista de IDs
+unidades (text)
+areas (int)
+sector (text)
+created_at (timestamp)
+3. asociados
+id (uuid, PK)
+nombre (text)
+cargo (text) // ejecutivo, gerente, miembro
+antiguedad (int)
+dimension_id (text/int)
+empresa_id (uuid, FK empresas.id)
+4. evaluaciones
+id (uuid, PK)
+empresa_id (uuid, FK empresas.id)
+asociado_id (uuid, FK asociados.id)
+fecha (timestamp)
+finalizada (bool)
+5. detalles_evaluacion
+id (uuid, PK)
+evaluacion_id (uuid, FK evaluaciones.id)
+comportamiento_id (text/int)
+nivel (int) // 1=Ejecutivo, 2=Gerente, 3=Miembro
+calificacion (int)
+observacion (text)
+sistemas (json/text) // lista de sistemas
+evidencia_url (text)
+fecha_evaluacion (timestamp)
+id_empresa (uuid, FK empresas.id)
+id_dimension (text/int)
+6. calificaciones
+id (uuid, PK)
+id_asociado (uuid, FK asociados.id)
+id_empresa (uuid, FK empresas.id)
+id_dimension (text/int)
+comportamiento (text)
+puntaje (int)
+fecha_evaluacion (timestamp)
+observaciones (text)
+sistemas (text) // lista separada por comas
+evidencia_url (text)
+7. sistemas_asociados
+id (serial, PK)
+nombre (text)
+8. detalle_sistema
+id (uuid, PK)
+sistema_id (int, FK sistemas_asociados.id)
+empresa_id (uuid, FK empresas.id)
+ejecutivo (float)
+gerente (float)
+miembro (float)
+9. resultados_dashboard
+id (uuid, PK)
+empresa_id (uuid, FK empresas.id)
+dimension (text/int)
+promedio_ejecutivo (float)
+promedio_gerente (float)
+promedio_miembro (float)
+promedio_general (float)
+fecha (timestamp)
+cargo (text)
+10. promedios_sistemas
+id (uuid, PK)
+evaluacion_id (uuid, FK evaluaciones.id)
+dimension (text/int)
+sistema (text)
+cargo (text)
+conteo_sistemas (int)
+created_at (timestamp)
